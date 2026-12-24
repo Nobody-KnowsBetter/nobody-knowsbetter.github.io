@@ -1,0 +1,157 @@
+@font-face { font-family: "Mona Sans"; src: url(/fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Monaspace Neon"; src: url(/fonts/monaspace-neon.woff2) format("woff2"); font-display: swap; }
+
+/* GitHub's own page colours, so arriving from the profile feels like the same room. Plus one marker. */
+:root {
+  color-scheme: light dark;
+  --canvas: #ffffff; --ink: #1f2328; --soft: #59636e; --line: #d1d9e0; --wash: #f6f8fa;
+  --mark: #ffc800; --on: #1f2328;
+  --m: clamp(14px, 1.7vw, 30px);
+  --gap: clamp(16px, 1.7vw, 28px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --canvas: #0d1117; --ink: #f0f6fc; --soft: #9198a1; --line: #3d444d; --wash: #151b23; --on: #0d1117; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--canvas); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 480 18px/1.5 "Mona Sans", system-ui, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+p, ul, ol, pre, fieldset { margin: 0; padding: 0; border: 0; list-style: none; }
+code, pre { font-family: "Monaspace Neon", ui-monospace, monospace; font-size: 0.86em; }
+.hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--mark); color: var(--on); }
+
+/* ---- the type ---- */
+.type { position: absolute; inset: 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.type svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.type .under, .type .tile { fill: var(--mark); }
+.type .over { fill: var(--on); }
+.type .tile, .type .over { display: none; }
+.night .under { display: none; }
+.night .tile, .night .over { display: inline; }
+@media (prefers-color-scheme: dark) {
+  .type .under { display: none; }
+  .type .tile, .type .over { display: inline; }
+}
+.type .ghost { fill: var(--canvas); stroke: var(--ink); stroke-width: max(3px, 0.32vw); stroke-linejoin: round; paint-order: stroke; }
+.type.pickable { cursor: pointer; }
+
+/* ---- the name ---- */
+.hero { height: 340vh; height: 340svh; }
+.screen { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
+.hero .screen { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--m); padding: var(--m); }
+/* Until the script runs, the name keeps clear of the text. After that it can have the whole screen. */
+.hero .type:has(svg[viewBox]) { position: relative; inset: auto; }
+.type svg { position: absolute; inset: 0; }
+.strip {
+  position: relative; grid-row: 2;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(max-content, 3fr) minmax(0, 4fr); gap: var(--gap) calc(var(--gap) * 2); align-items: start;
+}
+.lead { max-width: 26em; font-size: clamp(19px, 1.55vw, 26px); line-height: 1.3; font-weight: 560; text-wrap: balance; }
+.strip .links { margin-top: 10px; }
+.strip nav ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); justify-content: start; column-gap: calc(var(--gap) * 1.5); }
+.strip nav li { line-height: 1.7; white-space: nowrap; }
+.heat p { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--soft); max-width: 34em; }
+
+/* ---- a project ---- */
+.project { padding: clamp(72px, 15vh, 180px) var(--m) 0; scroll-margin-top: -40px; }
+.stage { position: relative; height: clamp(300px, min(62vh, 96vw), 780px); }
+.words { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding-top: calc(var(--gap) * 1.2); }
+.about { grid-column: 1 / span 6; font-size: clamp(19px, 1.55vw, 25px); line-height: 1.36; max-width: 33em; text-wrap: pretty; }
+.about .links { margin-top: 0.9em; font-size: 18px; }
+.try { grid-column: 8 / span 5; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; min-width: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--gap); }
+
+/* Links and buttons are struck through by the same marker. */
+.link { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100%; transition: background-size 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.1s; }
+.button { font: inherit; font-size: 16px; font-weight: 640; line-height: 1; padding: 14px 16px; border: 0; border-radius: 0; color: var(--canvas); background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100% var(--ink); cursor: pointer; transform-origin: 50% 100%; transition: background-size 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.1s; }
+.button:disabled { color: var(--soft); background: var(--wash); cursor: default; }
+@media (hover: hover) {
+  .link:hover, .button:not(:disabled):hover { background-size: 100% 100%; color: var(--on); }
+}
+.link:focus-visible { background-size: 100% 100%; color: var(--on); }
+
+.choice legend { padding: 0; margin-bottom: 8px; font-size: 16px; }
+.choice > div { display: flex; flex-wrap: wrap; gap: 0; }
+.choice label { position: relative; padding: 12px 14px; font-size: 16px; line-height: 1; cursor: pointer; background: var(--wash); }
+.choice.code label { font-family: "Monaspace Neon", ui-monospace, monospace; font-size: 14px; }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice label:has(:focus-visible), .toggle:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1; }
+.choice label > span:last-child { position: relative; }
+.choice label:has(:checked) { color: var(--on); }
+.picked { position: absolute; inset: 0; background: var(--mark); }
+
+.toggle { position: relative; padding: 12px 14px; font-size: 16px; line-height: 1; background: var(--wash); cursor: pointer; }
+.toggle input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.toggle:has(:checked) { background: var(--mark); color: var(--on); }
+
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 16px; line-height: 1.3; }
+.slider output { font-variant-numeric: tabular-nums; font-weight: 640; }
+.slider input { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 26px; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.slider input::-webkit-slider-runnable-track { height: 26px; background: linear-gradient(90deg, var(--ink) calc(var(--at) * (100% - 16px) + 8px), var(--line) 0); }
+.slider input::-moz-range-track { height: 26px; background: linear-gradient(90deg, var(--ink) calc(var(--at) * (100% - 16px) + 8px), var(--line) 0); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 26px; border: 0; border-radius: 0; background: var(--mark); }
+.slider input::-moz-range-thumb { width: 16px; height: 26px; border: 0; border-radius: 0; background: var(--mark); }
+
+.note { position: relative; min-height: 3em; font-size: 16px; line-height: 1.45; color: var(--soft); max-width: 40em; }
+.note code { color: var(--ink); overflow-wrap: anywhere; }
+.file { display: grid; gap: 2px; overflow-x: auto; }
+.file span { color: var(--soft); }
+.file code { font-size: 1em; justify-self: start; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100%; transition: background-size 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.1s; margin-bottom: 8px; }
+.file .wrong { background-size: 100% 100%; color: var(--on); }
+
+.ask { font-weight: 640; }
+.lines button { display: grid; grid-template-columns: 2.6em 1fr; width: 100%; padding: 7px 0; border: 0; font: inherit; text-align: left; color: inherit; cursor: pointer; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100%; transition: background-size 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.1s; }
+.lines span { font-family: "Monaspace Neon", ui-monospace, monospace; font-size: 0.86em; color: var(--soft); padding-left: 6px; }
+.lines .miss { background: var(--wash); }
+.lines .right { background-size: 100% 100%; color: var(--on); }
+.lines .right span { color: inherit; }
+@media (hover: hover) { .lines button:not(.right):hover { background-color: var(--wash); } }
+
+.field { display: flex; align-items: stretch; border: 2px solid var(--ink); font-family: "Monaspace Neon", ui-monospace, monospace; font-size: 15px; }
+.field span { padding: 12px 0 12px 12px; white-space: nowrap; color: var(--soft); }
+.field input { flex: 1; min-width: 0; padding: 12px 12px 12px 0; border: 0; font: inherit; color: var(--ink); background: none; outline: 0; caret-color: var(--mark); }
+.field:focus-within { outline: 3px solid var(--mark); }
+.field input:focus-visible { outline: 0; }
+
+/* ---- HauntShell always gets the dark ---- */
+.night { --canvas: #010409; --ink: #f0f6fc; --soft: #9198a1; --line: #3d444d; --wash: #151b23; --on: #010409; background: var(--canvas); color: var(--ink); margin-top: clamp(72px, 15vh, 180px); padding-top: var(--m); padding-bottom: clamp(48px, 9vh, 110px); }
+
+/* ---- the house ---- */
+.build { height: 360vh; height: 360svh; padding: 0; margin-top: clamp(72px, 15vh, 180px); }
+.build .screen { display: flex; flex-direction: column; padding: var(--m); }
+.build .stage { flex: 1; height: auto; min-height: 0; }
+
+.closing { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: var(--m); margin-top: clamp(72px, 15vh, 180px); }
+.closing .stage { flex: 1; height: auto; min-height: 340px; }
+.fine { font-size: 16px; line-height: 1.45; color: var(--soft); }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .strip { grid-template-columns: 1fr; gap: 16px; }
+  .strip nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .words { display: flex; flex-direction: column; gap: 26px; }
+  .about, .lead { font-size: 19px; }
+}
+
+/* Phones on their side */
+@media (max-height: 540px) {
+  .strip { grid-template-columns: 3fr 2fr; }
+  .strip nav, .heat p { display: none; }
+  .build { height: auto; }
+  .build .screen { position: relative; height: auto; }
+  .build .stage { flex: none; height: 84vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero, .build { height: auto; }
+  .hero .screen, .build .screen { position: relative; }
+  .sentence { position: relative; height: 100vh; height: 100svh; background: var(--mark); }
+  .sentence .type { inset: var(--m); }
+  .sentence svg { fill: var(--on); }
+  .link, .button, .file code, .lines button { transition: none; }
+}

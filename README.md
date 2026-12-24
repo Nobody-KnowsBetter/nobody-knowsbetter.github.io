@@ -1,13 +1,37 @@
 # nobody-knowsbetter.github.io
 
-The live version of my [GitHub profile](https://github.com/Nobody-KnowsBetter). One HTML file: no libraries, no network requests, no tracking.
+The live version of my [GitHub profile](https://github.com/Nobody-KnowsBetter), and the source of the pictures in it.
 
-- **The name.** Six solid letters, drawn by a small software rasterizer: flat-shaded triangles, a depth buffer, and one ASCII character per 2x3 block of samples. Each letter is a rigid body on springs, so you can grab it, throw it, kick it or drop it.
-- **The terminal.** Commands run in the page. `haunt exec "<command>"` answers with the real offline replies of [HauntShell](https://github.com/Nobody-KnowsBetter/haunt-shell); no command is executed.
-- **DocGuard.** A small in-browser model of the rule step of [DocGuard](https://github.com/Nobody-KnowsBetter/ooli): edit a flag in `cli.py` and it marks the sentences in `README.md` that became wrong. The real tool parses Python's AST and sends ambiguous sentences to a local model.
-- **CodeSage.** The findings come from the sample review in the [CodeSage](https://github.com/Nobody-KnowsBetter/code-sage) README. The file they point at is rebuilt to match.
-- **The rest.** A draggable schema, the stack, and a height field you can splash.
+## The idea
 
-Works with a keyboard and on touch screens, and stays still when the system asks for reduced motion.
+Every block of type is a softmax. Rows share the height and letters share the width the way a language model shares attention:
 
-Built with help from Claude Code.
+```
+share(i) = prior(i) * e^(attention(i) / temperature) / sum
+```
+
+The shares always add up to 1, so a block always fills its rectangle. Whatever is in focus takes space, and everything else gives it up. New words, letters and digits arrive the same way.
+
+`source/src/engine.js` does the layout and bends the letters. `source/src/block.js` moves them with [Motion](https://motion.dev)'s springs. GitHub blocks scripts in a README, so for the profile the same springs run at build time and are saved as SVG keyframes (`source/build/film.mjs`).
+
+## What is real
+
+- **DocGuard** uses the timeout example from [its README](https://github.com/Nobody-KnowsBetter/ooli).
+- **CodeSage** uses the lines from the sample review in [its README](https://github.com/Nobody-KnowsBetter/code-sage).
+- **HauntShell** gives its own offline replies, copied from [`fallback_lore.py`](https://github.com/Nobody-KnowsBetter/haunt-shell/blob/main/hauntshell/fallback_lore.py). No command is run.
+- **EngageIQ** uses the weights, thresholds and waiting times from [`scoring_weights.py`](https://github.com/newton-school-ai/engageiq-ai_1/blob/dev/src/config/scoring_weights.py) and [`state_machine.py`](https://github.com/newton-school-ai/engageiq-ai_1/blob/dev/src/scoring/state_machine.py).
+- **Accord Project** shows the answers recorded in [issue 518](https://github.com/accordproject/apap/issues/518) and [pull request 519](https://github.com/accordproject/apap/pull/519). No request is sent.
+
+## Run it
+
+```
+cd source
+npm install
+npm run dev
+```
+
+`npm run publish` builds the page into the root of this repository. `npm run readme` writes the profile README and its pictures to `source/dist/readme`.
+
+It works with a mouse, a finger or a keyboard (type a letter of my name), and keeps still when the system asks for reduced motion.
+
+The letters are [Mona Sans](https://github.com/github/mona-sans) and the code is [Monaspace Neon](https://github.com/githubnext/monaspace), both by GitHub under the SIL Open Font License. Built with help from Claude Code.

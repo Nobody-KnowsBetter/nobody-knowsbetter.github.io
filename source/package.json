@@ -1,0 +1,25 @@
+{
+  "name": "nobody-knowsbetter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr server.jsx --outDir ../dist/server && node build/page.mjs",
+    "publish": "npm run build && rm -rf ../assets && cp -R dist/site/. ..",
+    "readme": "node build/readme.mjs",
+    "stills": "node build/stills.mjs",
+    "glyphs": "node build/glyphs.mjs"
+  },
+  "dependencies": {
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource/monaspace-neon": "^5.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fontkit": "^3.1.1",
+    "vite": "^8.4.6"
+  }
+}

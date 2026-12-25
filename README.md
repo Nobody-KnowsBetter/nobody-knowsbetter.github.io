@@ -1,37 +1,36 @@
-# nobody-knowsbetter.github.io
+# Himank Kaushik's portfolio
 
-The live version of my [GitHub profile](https://github.com/Nobody-KnowsBetter), and the source of the pictures in it.
+My personal site, live at [nobody-knowsbetter.github.io](https://nobody-knowsbetter.github.io/). Every section has its own style: an orange poster, a stack of project sheets, a 90s desktop, a fashion magazine, a Delhi Metro map and more.
 
-## The idea
+![Himank Kaushik in giant black letters on orange, with my portrait cut out between them](img/share.png)
 
-Every block of type is a softmax. Rows share the height and letters share the width the way a language model shares attention:
+## Open it
 
-```
-share(i) = prior(i) * e^(attention(i) / temperature) / sum
-```
+Download the repository and open `index.html` in a browser. It is plain HTML, CSS and JavaScript, so there is nothing to install or build.
 
-The shares always add up to 1, so a block always fills its rectangle. Whatever is in focus takes space, and everything else gives it up. New words, letters and digits arrive the same way.
+## Where things are
 
-`source/src/engine.js` does the layout and bends the letters. `source/src/block.js` moves them with [Motion](https://motion.dev)'s springs. GitHub blocks scripts in a README, so for the profile the same springs run at build time and are saved as SVG keyframes (`source/build/film.mjs`).
+| File | What is in it |
+|---|---|
+| `index.html` | All the words, links and pictures, one section after another |
+| `css/site.css` | The styles, in the same order |
+| `js/core.js` | What the sections share: the menu, one animation clock, the stretching letters |
+| `js/top.js` | The poster, the big sentence and the tiles |
+| `js/work.js` | The project sheets and the small demo inside each one |
+| `js/desk.js` | The desktop: calculator, QR code maker, typing test and network map |
+| `js/face.js` | The face that acts out EngageIQ, and the magazine covers |
+| `js/data.js` | The 9,000 dots and the wall of dashboards |
+| `js/ride.js` | The metro ride |
+| `js/pile.js` | The stickers |
 
-## What is real
+It works with a mouse, a finger or a keyboard, and keeps still when the system asks for reduced motion.
 
-- **DocGuard** uses the timeout example from [its README](https://github.com/Nobody-KnowsBetter/ooli).
-- **CodeSage** uses the lines from the sample review in [its README](https://github.com/Nobody-KnowsBetter/code-sage).
-- **HauntShell** gives its own offline replies, copied from [`fallback_lore.py`](https://github.com/Nobody-KnowsBetter/haunt-shell/blob/main/hauntshell/fallback_lore.py). No command is run.
-- **EngageIQ** uses the weights, thresholds and waiting times from [`scoring_weights.py`](https://github.com/newton-school-ai/engageiq-ai_1/blob/dev/src/config/scoring_weights.py) and [`state_machine.py`](https://github.com/newton-school-ai/engageiq-ai_1/blob/dev/src/scoring/state_machine.py).
-- **Accord Project** shows the answers recorded in [issue 518](https://github.com/accordproject/apap/issues/518) and [pull request 519](https://github.com/accordproject/apap/pull/519). No request is sent.
+## Fonts
 
-## Run it
+Anybody, Host Grotesk, Bodoni Moda, Pixelify Sans, VT323 and Hind, all under the SIL Open Font License. The notices are in `fonts/LICENSE.txt`.
 
-```
-cd source
-npm install
-npm run dev
-```
+## My GitHub profile
 
-`npm run publish` builds the page into the root of this repository. `npm run readme` writes the profile README and its pictures to `source/dist/readme`.
+`source/` makes the pictures in [my GitHub profile](https://github.com/Nobody-KnowsBetter) with `npm run readme`. It also holds the page that was live here before, which is kept whole on the [old-site](https://github.com/Nobody-KnowsBetter/nobody-knowsbetter.github.io/tree/old-site) branch. Running `npm run publish` there would put that page back over this one.
 
-It works with a mouse, a finger or a keyboard (type a letter of my name), and keeps still when the system asks for reduced motion.
-
-The letters are [Mona Sans](https://github.com/github/mona-sans) and the code is [Monaspace Neon](https://github.com/githubnext/monaspace), both by GitHub under the SIL Open Font License. Built with help from Claude Code.
+Built with help from Claude Code.
